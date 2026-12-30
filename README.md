@@ -54,9 +54,9 @@ Before training, [prepare your data](docs/data.md) and select the settings for y
 
 | Dataset | Conditioning | `DATASET` | `GPUS` | `STEP` | Checkpoints |
 | --- | --- | --- | ---: | ---: | --- |
-| CIFAR-10 | None | `cifar10` | 1 | `0100000` | [QAT-FM](https://huggingface.co/JYL559/QAT-FM/resolve/main/qatfm/cifar10-100k.pt) / [I-FM](https://huggingface.co/JYL559/QAT-FM/resolve/main/ifm/cifar10-100k.pt) |
-| ImageNet-32 | Class | `imagenet32` | 4 | `0200000` | [QAT-FM](https://huggingface.co/JYL559/QAT-FM/resolve/main/qatfm/imagenet32-200k.pt) / [I-FM](https://huggingface.co/JYL559/QAT-FM/resolve/main/ifm/imagenet32-200k.pt) |
-| CelebA-64 | Text | `celeba64` | 4 | `0100000` | [QAT-FM](https://huggingface.co/JYL559/QAT-FM/resolve/main/qatfm/celeba64-100k.pt) / [I-FM](https://huggingface.co/JYL559/QAT-FM/resolve/main/ifm/celeba64-100k.pt) |
+| CIFAR-10 | None | `cifar10` | 1 | `0100000` | [I-FM](https://huggingface.co/JYL559/QAT-FM/blob/main/ifm/cifar10-100k.pt) / [QAT-FM](https://huggingface.co/JYL559/QAT-FM/blob/main/qatfm/cifar10-100k.pt) |
+| ImageNet-32 | Class | `imagenet32` | 4 | `0200000` | [I-FM](https://huggingface.co/JYL559/QAT-FM/blob/main/ifm/imagenet32-200k.pt) / [QAT-FM](https://huggingface.co/JYL559/QAT-FM/blob/main/qatfm/imagenet32-200k.pt) |
+| CelebA-64 | Text | `celeba64` | 4 | `0100000` | [I-FM](https://huggingface.co/JYL559/QAT-FM/blob/main/ifm/celeba64-100k.pt) / [QAT-FM](https://huggingface.co/JYL559/QAT-FM/blob/main/qatfm/celeba64-100k.pt) |
 
 ```bash
 DATASET=cifar10 GPUS=1 STEP=0100000

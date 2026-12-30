@@ -59,7 +59,7 @@ torchrun --standalone --nproc_per_node=8 -m imagenet256.train
 
 ## Sampling
 
-**Checkpoints**  [QAT-FM](https://huggingface.co/JYL559/QAT-FM/resolve/main/qatfm/imagenet256-80k.pt) / [I-FM](https://huggingface.co/JYL559/QAT-FM/resolve/main/ifm/imagenet256-80k.pt)
+**Checkpoints**  [I-FM](https://huggingface.co/JYL559/QAT-FM/blob/main/ifm/imagenet256-80k.pt) / [QAT-FM](https://huggingface.co/JYL559/QAT-FM/blob/main/qatfm/imagenet256-80k.pt)
 
 ```bash
 # Sample from the latest 80k checkpoint
