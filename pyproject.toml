@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "qatfm"
+version = "0.1.0"
+description = "Quantile AlignTree couplings for flow matching"
+readme = "README.md"
+license = {file = "LICENSE"}
+requires-python = ">=3.10"
+dependencies = ["torch>=2.5", "numpy>=1.24", "PyYAML>=6"]
+
+[project.optional-dependencies]
+cuda = ["ninja>=1.11"]
+demo = ["notebook>=7", "matplotlib>=3.7", "torchdiffeq>=0.2.5"]
+images = ["torchvision>=0.20", "torchcfm==1.0.7", "torchdiffeq>=0.2.5", "Pillow>=10"]
+metrics = ["clean-fid==0.1.35", "scipy>=1.10,<1.18"]
+text = ["open-clip-torch==3.3.0", "transformers==4.57.3", "sentencepiece", "protobuf"]
+imagenet256 = [
+    "fairscale==0.4.13", "safetensors>=0.4", "timm==1.0.22", "einops>=0.7", "omegaconf>=2.3", "requests", "tqdm",
+    "torch>=2.8", "torchvision>=0.23", "Pillow>=10",
+]
+
+[tool.setuptools]
+packages = ["qatfm", "imagenet256"]
+
+[tool.setuptools.package-data]
+qatfm = ["csrc/*.cpp", "csrc/*.cu"]
+imagenet256 = ["imagenet256.yaml"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "B", "UP"]

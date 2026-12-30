@@ -1,0 +1,45 @@
+data:
+  name: imagenet256
+  shape: [32, 16, 16]
+  condition: class
+  num_classes: 1000
+  flip: true
+
+model:
+  variant: LightningDiT-XL/1
+  use_qknorm: false
+  use_swiglu: true
+  use_rope: true
+  use_rmsnorm: true
+  wo_shift: false
+  use_checkpoint: false
+
+coupling:
+  patch_size: 1
+  k: 256
+  split: mean
+  max_depth: 30
+
+training:
+  seed: 0
+  optimizer: adamw
+  lr: 0.0002
+  beta2: 0.95
+  schedule: constant
+  warmup: 0
+  steps: 80000
+  batch_size: 128
+  world_size: 8
+  precision: bf16
+  grad_clip: 1.0
+  ema_decay: 0.9999
+  save_every: 10000
+
+evaluation:
+  samples: 50000
+  batch_size: 128
+  seed: 0
+  grid_points: 250
+  cfg_scale: 10.0
+  cfg_interval_start: 0.11
+  timestep_shift: 0.3

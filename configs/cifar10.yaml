@@ -1,0 +1,45 @@
+data:
+  name: cifar10
+  shape: [3, 32, 32]
+  condition: none
+  flip: true
+
+model:
+  name: unet
+  num_channels: 192
+  num_res_blocks: 2
+  channel_mult: [1, 2, 2, 2]
+  num_heads: 4
+  num_head_channels: 64
+  attention_resolutions: "16"
+  dropout: 0.0
+  use_scale_shift_norm: false
+
+coupling:
+  patch_size: 4
+  k: 32
+  split: mean
+  max_depth: 20
+  leaf_size: 1
+
+training:
+  seed: 42
+  optimizer: adam
+  lr: 0.0002
+  schedule: constant
+  warmup: 5000
+  steps: 100000
+  batch_size: 256  # per worker
+  world_size: 1
+  precision: fp32
+  grad_clip: 1.0
+  ema_decay: 0.9999
+  save_every: 10000
+
+evaluation:
+  samples: 50000
+  batch_size: 512
+  seeds: [1, 2, 3, 4, 5]
+  solvers: [euler2, euler100, dopri5]
+  tolerance: 0.00001
+  fid_mode: legacy_tensorflow

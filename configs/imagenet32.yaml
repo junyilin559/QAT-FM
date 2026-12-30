@@ -1,0 +1,46 @@
+data:
+  name: imagenet32
+  shape: [3, 32, 32]
+  condition: class
+  num_classes: 1000
+  flip: true
+
+model:
+  name: unet
+  num_channels: 256
+  num_res_blocks: 3
+  channel_mult: [1, 2, 2, 2]
+  num_heads: 4
+  num_head_channels: 64
+  attention_resolutions: "4"
+  dropout: 0.0
+  use_scale_shift_norm: true
+
+coupling:
+  patch_size: 4
+  k: 32
+  split: mean
+  max_depth: 1030
+
+training:
+  seed: 42
+  optimizer: adam
+  lr: 0.0001
+  schedule: linear
+  final_lr: 0.00003
+  warmup: 20000
+  steps: 200000
+  batch_size: 128  # per worker
+  world_size: 4
+  precision: bf16
+  grad_clip: 1.0
+  ema_decay: 0.9999
+  save_every: 20000
+
+evaluation:
+  samples: 50000
+  batch_size: 1024
+  seeds: [1, 2, 3, 4, 5]
+  solvers: [euler2, euler5, euler10, euler20, euler50, euler100, dopri5]
+  tolerance: 0.00001
+  fid_mode: legacy_tensorflow
